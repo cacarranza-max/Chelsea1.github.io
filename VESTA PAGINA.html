@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VESTA | Outfit Perfecto</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+      scroll-behavior: smooth;
+    }
+
+    /* Encabezado */
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 2.5rem;
+    }
+
+    header span {
+      color: #f7a6b9;
+    }
+
+    header p {
+      color: #777;
+      font-size: 1.1rem;
+    }
+
+    /* Botón “Descubre más” */
+    .btn-descubre {
+      background-color: #f7a6b9;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+      font-weight: 500;
+      margin-top: 1.5rem;
+      transition: 0.3s;
+    }
+
+    .btn-descubre:hover {
+      background-color: #ff87ab;
+    }
+
+    /* Sección mood */
+    .mood-section {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .mood-section h2 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .mood-section p {
+      color: #777;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      border-radius: 20px;
+      height: 270px;
+      object-fit: cover;
+    }
+
+    .card h5 {
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #999;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    /* Modo oscuro */
+    .dark-mode {
+      background-color: #121212;
+      color: #f5f5f5;
+    }
+
+    .dark-mode .card {
+      background-color: #1f1f1f;
+    }
+
+    .dark-mode p {
+      color: #aaa;
+    }
+
+    .dark-mode-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background-color: #f7a6b9;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    .dark-mode-toggle:hover {
+      background-color: #ff80a5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón modo oscuro -->
+  <button id="modoBtn" class="dark-mode-toggle">🌙</button>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Tu outfit perfecto <span>te está esperando</span></h1>
+    <p>Descubre el look ideal para cada momento de tu día. Simple, elegante, perfecto para ti.</p>
+    <div class="d-flex justify-content-center gap-4 mt-3 text-muted">
+      <span>● PERSONALIZADO</span>
+      <span>● TENDENCIA</span>
+      <span>● ELEGANTE</span>
+    </div>
+    
+    <!-- Nuevo botón -->
+    <button class="btn-descubre" onclick="scrollToMoods()">Descubre más ↓</button>
+  </header>
+
+  <!-- SECCIÓN MOOD -->
+  <section id="moods" class="mood-section container">
+    <h2>¿Cómo te sientes hoy?</h2>
+    <p>Elige tu mood perfecto</p>
+
+    <div class="row justify-content-center g-4">
+      <!-- Casual -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card p-3 text-center" style="background-color:#fff5f8;">
+          <img src="https://i.ibb.co/nk1qBdT/casual.jpg" alt="Casual">
+          <h5>Casual</h5>
+          <p>Cómodo y relajado</p>
+        </div>
+      </div>
+
+      <!-- Elegante -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card p-3 text-center" style="background-color:#f9f7ff;">
+          <img src="https://i.ibb.co/Nj0zW7z/elegante.jpg" alt="Elegante">
+          <h5>Elegante</h5>
+          <p>Sofisticado y formal</p>
+        </div>
+      </div>
+
+      <!-- Minimalista -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card p-3 text-center" style="background-color:#fcfcff;">
+          <img src="https://i.ibb.co/NZwTYhK/minimalista.jpg" alt="Minimalista">
+          <h5>Minimalista</h5>
+          <p>Simple y chic</p>
+        </div>
+      </div>
+
+      <!-- Fresco -->
+      <div class="col-md-3 col-sm-6">
+        <div class="card p-3 text-center" style="background-color:#f2fffa;">
+          <img src="https://i.ibb.co/F4Skb2x/fresco.jpg" alt="Fresco">
+          <h5>Fresco</h5>
+          <p>Joven y vibrante</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Diseñada por <strong>Chels</strong> ✨</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript -->
+  <script>
+    // Botón modo oscuro
+    const modoBtn = document.getElementById("modoBtn");
+    modoBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      modoBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+
+    // Función para desplazarse hacia la sección de moods
+    function scrollToMoods() {
+      document.getElementById("moods").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
